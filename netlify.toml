@@ -1,0 +1,13 @@
+# SafeMe: Offline Rescue — Netlify static configuration.
+# No build step: the project root is published as-is.
+
+[build]
+  publish = "."
+
+# Basic security headers for every response.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
